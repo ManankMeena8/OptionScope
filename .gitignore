@@ -1,0 +1,17 @@
+# Node
+node_modules/
+.env
+
+# Flutter
+.dart_tool/
+.packages
+build/
+
+# VS Code / Cursor
+.vscode/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
