@@ -1,16 +1,74 @@
-# frontend
+# OptionScope Frontend
 
-A new Flutter project.
+Flutter mobile client for OptionScope – Real-Time Options Analytics Dashboard.
 
-## Getting Started
+## Stack
 
-This project is a starting point for a Flutter application.
+- Flutter / Dart
+- Provider
+- Material Design 3
+- SharedPreferences (watchlist & recent searches)
 
-A few resources to get you started if this is your first Flutter project:
+## Structure
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```
+lib/
+├── models/
+├── providers/
+├── screens/
+├── services/
+├── widgets/
+├── theme/
+├── utils/
+├── app.dart
+└── main.dart
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Screens
+
+- Splash
+- Home
+- Dashboard
+- Option Chain
+- Scanner
+- Watchlist
+
+## Run
+
+```bash
+cd frontend
+flutter pub get
+flutter run
+```
+
+## Backend integration
+
+Default API base URL (Android emulator → host):
+
+`http://10.0.2.2:3000`
+
+Override when needed:
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://192.168.1.10:3000
+```
+
+Start the backend first:
+
+```bash
+cd backend
+npm start
+```
+
+`HttpMarketDataService` calls:
+
+- `GET /api/options/:ticker`
+- `GET /api/pcr/:ticker`
+- `GET /api/support-resistance/:ticker`
+- `GET /api/scanner/:ticker`
+
+Local features that also work offline:
+
+- Recent searches
+- Watchlist add / remove
+- Light / dark theme toggle
